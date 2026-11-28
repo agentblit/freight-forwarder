@@ -31,6 +31,22 @@ App runs at [http://localhost:3083](http://localhost:3083).
 Set `DATABASE_URL` in `.env`:
 
 - **Staging:** host `db-91onphe542.agentblit.com:31437`
-- **Prod:** host `db-gnyvw8c5ui:5432`
+- **Prod:** `freight-forwarder-postgres.internal.svc.cluster.local:5432` (k8s, `infra/prod/internal/tools/freight-forwarder.yaml`)
 
 On submit, bookings are stored in the `orders` table with confirmation numbers (tracking, pickup, AWB/SWB) and full form payload JSON.
+
+## Deploy (prod)
+
+Runs in the `internal` namespace from `infra/prod/internal/tools/freight-forwarder.yaml`
+(app + Postgres), served at `https://freight-forwarder.agentblit.com`.
+
+```bash
+cd freight-forwarder
+docker build --platform linux/amd64 -t registry.agentblit.com/freight-forwarder:latest .
+docker push registry.agentblit.com/freight-forwarder:latest
+kubectl rollout restart deployment/freight-forwarder -n internal
+kubectl rollout status deployment/freight-forwarder -n internal
+```
+
+Sign-in is "Login with Agentblit" only (OAuth client `freight-forwarder`, registered by
+`pnpm oauth:seed` in the console repo).
