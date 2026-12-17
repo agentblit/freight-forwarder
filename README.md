@@ -31,13 +31,13 @@ App runs at [http://localhost:3083](http://localhost:3083).
 Set `DATABASE_URL` in `.env`:
 
 - **Staging:** host `db-91onphe542.agentblit.com:31437`
-- **Prod:** `freight-forwarder-postgres.internal.svc.cluster.local:5432` (k8s, `infra/prod/internal/tools/freight-forwarder.yaml`)
+- **Prod:** `freight-forwarder-postgres.internal.svc.cluster.local:5432` (k8s, `infra/regions/sg/shared/freight-forwarder.yaml`)
 
 On submit, bookings are stored in the `orders` table with confirmation numbers (tracking, pickup, AWB/SWB) and full form payload JSON.
 
 ## Deploy (prod)
 
-Runs in the `internal` namespace from `infra/prod/internal/tools/freight-forwarder.yaml`
+Runs in the Singapore cluster's `internal` namespace from `infra/regions/sg/shared/freight-forwarder.yaml`
 (app + Postgres), served at `https://freight-forwarder.agentblit.com`.
 
 ```bash
